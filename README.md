@@ -88,6 +88,31 @@ claude
 
 Note: The server automatically reads the Discord token from the `DISCORD_TOKEN` environment variable. You can also pass it via `--discord-token` argument if needed.
 
+## Setup using Nix
+
+With Nix, you can run the MCP server directly without installing it first:
+
+```json
+{
+  "mcpServers": {
+    "human-in-the-loop": {
+      "command": "nix",
+      "args": [
+        "run",
+        "github:KOBA789/human-in-the-loop",
+        "--",
+        "--discord-channel-id", "channel-id",
+        "--discord-user-id", "user-id"
+      ],
+      "env": {
+        "DISCORD_TOKEN": "your-discord-bot-token"
+      }
+    }
+  }
+}
+```
+
+
 ### Usage
 
 AI assistants can ask questions to humans using the `ask_human` tool:
